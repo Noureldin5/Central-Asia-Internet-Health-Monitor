@@ -6,8 +6,7 @@ exchange points (IXPs) the ISP uses, store everything in PostgreSQL, and then:
 
 1. **forecast** next-hour latency (LightGBM vs two simple baselines),
 2. **cluster** ISPs by quality (KMeans and DBSCAN vs a "group by country" baseline),
-3. **flag unusual hours** (Isolation Forest vs a z-score rule),
-4. show it all in a **Streamlit dashboard**.
+3. show it all in a **Streamlit dashboard**.
 
 Course: Data Mining and Storage, Ala-Too International University. Team of 2.
 
@@ -52,7 +51,6 @@ python -m src.db.run_queries     # 11 SQL queries -> docs/results/sql_results.md
 python -m src.eda                # EDA charts -> docs/eda/*.html (or open notebooks/01_eda.ipynb)
 python -m src.mining.forecast    # -> forecasts table, docs/results/forecast.md
 python -m src.mining.cluster     # -> asn_clusters table, docs/results/cluster.md
-python -m src.mining.anomaly     # -> anomalies table, docs/results/anomaly.md
 streamlit run app/streamlit_app.py
 ```
 
@@ -61,18 +59,6 @@ Or simply `make all` then `make app`.
 The download is the slow part: about 100 probes × 3 targets × 360 results/day × 28 days. It runs
 day by day, saves each file to `data/raw/ripe/results/`, and skips files it already has, so you can
 stop it and run it again. To try it fast first: `DAYS_BACK=2 python -m src.collect.run_all`.
-
-### Practice data (no internet needed)
-
-`make practice` (or `python -m src.collect.make_sample` and then every step with
-`RAW_DIR=data/raw_sample`) builds a **made-up** dataset in exactly the same raw formats and runs the
-whole pipeline on it. It is only for testing the code. Its ISPs are called "Sample ISP …", its ASNs
-are private numbers (64512+), and it has injected problems (spikes, an offline probe, duplicates, a
-latency jump) so every cleaning rule and model has something to do. **Never put practice numbers in
-the report.**
-
-`docs/practice_run/` holds the outputs of one practice run, so you can see what each file looks
-like before the real run.
 
 ### Tests
 
@@ -83,16 +69,15 @@ hour is not silently skipped, train and test don't overlap).
 
 ```
 src/config.py              settings (countries, measurements, paths, DATABASE_URL)
-src/collect/               ripe_atlas.py, peeringdb.py, iptoasn.py, run_all.py, make_sample.py
+src/collect/               ripe_atlas.py, peeringdb.py, iptoasn.py, run_all.py
 src/clean/clean.py         7 cleaning rules, each logged with rows before/after
-src/db/schema.sql          10 tables (7 data + 3 mining outputs)
+src/db/schema.sql          8 tables (6 data + 2 mining outputs)
 src/db/load.py             loads data/clean into PostgreSQL (COPY for the big table)
 src/db/queries.sql         11 analysis queries; run_queries.py writes their results
 src/eda.py                 EDA charts; notebooks/01_eda.ipynb runs them
 src/mining/forecast.py     next-hour latency: LightGBM vs last value vs same hour yesterday
 src/mining/cluster.py      ISP clusters: KMeans, DBSCAN vs country baseline
-src/mining/anomaly.py      unusual hours: z-score vs Isolation Forest
-app/streamlit_app.py       dashboard (map, latency over time, forecast, clusters, anomalies)
+app/streamlit_app.py       dashboard (map, latency over time, forecast, clusters)
 tests/                     pytest checks
 docs/schema.dbml           paste into dbdiagram.io, export as docs/schema.png
 report.md, ai_log.md, docs/defence_notes.md
@@ -110,7 +95,7 @@ erDiagram
     probes ||--o{ ping_hourly : measures
     targets ||--o{ ping_hourly : "is pinged in"
     probes ||--o{ forecasts : ""
-    probes ||--o{ anomalies : ""
+    asns ||--o{ asn_clusters : ""
 ```
 
 `ping_hourly` is the main table: one row per probe, target and UTC hour with median RTT, 95th
@@ -133,8 +118,8 @@ percentile RTT, jitter (standard deviation of RTT), packet loss % and the number
   grid, so a missing hour becomes "unknown" instead of quietly using a value from 2 hours ago.
 - **Unseen probes**: 20% of probes are kept out of training completely, to check the model works
   for probes it has never seen.
-- **Fit on train only**: the scaler, the per-series mean/std for z-scores and the Isolation Forest
-  are fitted on training weeks only.
+- **Fit on train only**: the forecast model only sees training rows. (Clustering has no train/test
+  split: it is unsupervised and describes the whole period, so its scaler is fitted on all ISPs.)
 - Baselines are scored on exactly the same rows as the model.
 
 ## Team split

@@ -4,9 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Which raw folder the pipeline reads.
-#   data/raw         -> real data downloaded by `python -m src.collect.run_all`
-#   data/raw_sample  -> practice data made by `python -m src.collect.make_sample` (NOT real)
+# Raw API files downloaded by `python -m src.collect.run_all`.
 RAW_DIR = Path(os.getenv("RAW_DIR", "data/raw"))
 if not RAW_DIR.is_absolute():
     RAW_DIR = ROOT / RAW_DIR
@@ -25,5 +23,4 @@ MEASUREMENTS = {1001: "k.root-servers.net", 1004: "f.root-servers.net", 1008: "l
 DAYS_BACK = int(os.getenv("DAYS_BACK", "28"))   # how much history to download
 TEST_DAYS = 7                                     # last week = test set (time split)
 MIN_COVERAGE = 0.70                               # drop probe/target series with <70% of hours present
-MIN_ASNS_FOR_ASN_CLUSTERING = 15                  # fewer ASNs than this -> cluster probes instead
 RANDOM_STATE = 42

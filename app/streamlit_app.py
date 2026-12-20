@@ -106,48 +106,29 @@ def page_forecast():
 
 def page_clusters():
     st.header("Clusters of ISPs")
-    df = q("""SELECT c.unit_id, c.unit_type, c.method, c.cluster, c.description, a.name, a.asn
-              FROM asn_clusters c LEFT JOIN asns a ON c.unit_type = 'asn' AND a.asn = c.unit_id""")
+    df = q("""SELECT c.asn, a.name, a.country_code, c.method, c.cluster, c.description
+              FROM asn_clusters c JOIN asns a USING (asn)""")
     if df.empty:
         st.info("Run `make mine` first.")
         return
     method = st.radio("Method", sorted(df["method"].unique()), horizontal=True)
     sub = df[df["method"] == method]
-    feats = config.ROOT / "docs" / "results" / "cluster_units.csv"
+    feats = config.ROOT / "docs" / "results" / "cluster_isps.csv"
     if feats.exists():
         units = pd.read_csv(feats)
-        merged = units.merge(sub[["unit_id", "cluster", "description"]], on="unit_id")
+        merged = units.merge(sub[["asn", "cluster", "description"]], on="asn")
         merged["cluster"] = merged["cluster"].astype(str)
-        st.plotly_chart(px.scatter(merged, x="median_rtt", y="loss_pct", color="cluster", hover_data=["unit_id", "description"],
+        st.plotly_chart(px.scatter(merged, x="median_rtt", y="loss_pct", color="cluster", hover_data=["name", "asn", "description"],
                                    log_x=True, labels={"median_rtt": "median RTT, ms (log)", "loss_pct": "loss %"}),
                         width="stretch")
     st.dataframe(sub.groupby(["cluster", "description"]).size().rename("members").reset_index(), hide_index=True)
-    st.dataframe(sub[["unit_id", "name", "cluster", "description"]].sort_values("cluster"), hide_index=True,
+    st.dataframe(sub[["asn", "name", "country_code", "cluster", "description"]].sort_values("cluster"), hide_index=True,
                  width="stretch")
     st.caption("cluster = -1 in DBSCAN means noise: ISPs that don't fit any group.")
 
 
-def page_anomalies():
-    st.header("Unusual hours")
-    df = q("""SELECT a.probe_id, a.msm_id, a.ts, a.median_rtt, a.loss_pct, a.zscore_flag, a.iforest_flag,
-                     a.iforest_score, p.country_code, s.name AS isp
-              FROM anomalies a JOIN probes p USING (probe_id) JOIN asns s ON s.asn = p.asn ORDER BY a.ts""")
-    if df.empty:
-        st.info("Run `make mine` first.")
-        return
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Flagged by z-score", int(df["zscore_flag"].sum()))
-    c2.metric("Flagged by Isolation Forest", int(df["iforest_flag"].sum()))
-    c3.metric("Flagged by both", int((df["zscore_flag"] & df["iforest_flag"]).sum()))
-    df["flagged_by"] = df.apply(lambda r: "both" if r.zscore_flag and r.iforest_flag
-                                else ("z-score" if r.zscore_flag else "Isolation Forest"), axis=1)
-    st.plotly_chart(px.scatter(df, x="ts", y="median_rtt", color="flagged_by", hover_data=["probe_id", "isp", "loss_pct"],
-                               labels={"median_rtt": "median RTT, ms"}), width="stretch")
-    st.dataframe(df.drop(columns=["zscore_flag", "iforest_flag"]), hide_index=True, width="stretch")
-
-
 PAGES = {"Map": page_map, "Latency over time": page_explorer, "Forecast": page_forecast,
-         "Clusters": page_clusters, "Anomalies": page_anomalies}
+         "Clusters": page_clusters}
 
 st.sidebar.title("Internet Health Monitor")
 st.sidebar.caption("Kyrgyzstan, Kazakhstan, Uzbekistan, Tajikistan. Data: RIPE Atlas, PeeringDB, iptoasn.")

@@ -60,19 +60,8 @@ Table forecasts {
   test_set text
 }
 Table asn_clusters {
-  unit_id bigint
-  unit_type text
+  asn bigint [ref: > asns.asn]
   method text
   cluster int
   description text
-}
-Table anomalies {
-  probe_id int [ref: > probes.probe_id]
-  msm_id int [ref: > targets.msm_id]
-  ts timestamptz
-  median_rtt double
-  loss_pct double
-  zscore_flag boolean
-  iforest_flag boolean
-  iforest_score double
 }

@@ -80,22 +80,9 @@ CREATE TABLE forecasts (
 );
 
 CREATE TABLE asn_clusters (
-    unit_id     BIGINT,          -- ASN, or probe id when there are too few ASNs
-    unit_type   TEXT,
+    asn         BIGINT REFERENCES asns(asn),
     method      TEXT,            -- 'kmeans', 'dbscan' or 'country_baseline'
-    cluster     INT,
+    cluster     INT,             -- -1 = DBSCAN noise
     description TEXT,
-    PRIMARY KEY (unit_id, unit_type, method)
-);
-
-CREATE TABLE anomalies (
-    probe_id   INT REFERENCES probes(probe_id),
-    msm_id     INT REFERENCES targets(msm_id),
-    ts         TIMESTAMPTZ,
-    median_rtt DOUBLE PRECISION,
-    loss_pct   DOUBLE PRECISION,
-    zscore_flag BOOLEAN,
-    iforest_flag BOOLEAN,
-    iforest_score DOUBLE PRECISION,
-    PRIMARY KEY (probe_id, msm_id, ts)
+    PRIMARY KEY (asn, method)
 );
