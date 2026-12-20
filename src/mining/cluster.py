@@ -51,20 +51,23 @@ def metrics(X, labels):
 
 
 def describe(f, labels):
-    """Plain-words label for each cluster, compared with the overall median."""
-    overall = f[["median_rtt", "jitter", "loss_pct"]].median()
+    """Plain-words label for each cluster, using fixed, easy-to-explain thresholds."""
+    def speed(ms):
+        return ("very fast (<5 ms: a root server copy is inside the country)" if ms < 5 else
+                "fast (<30 ms)" if ms < 30 else "medium (30-80 ms)" if ms < 80 else "slow (>80 ms)")
+    def stability(j):
+        return "stable (jitter <2 ms)" if j < 2 else "a bit unstable (jitter 2-5 ms)" if j < 5 else "unstable (jitter >5 ms)"
+    def loss(l):
+        return "low loss (<1%)" if l < 1 else "some loss (1-5%)" if l < 5 else "high loss (>5%)"
     text_by_cluster = {}
     for c in sorted(set(labels)):
         if c == -1:
             text_by_cluster[c] = "noise: does not fit any group"
             continue
         m = f.loc[labels == c, ["median_rtt", "jitter", "loss_pct", "ixp_count"]].median()
-        words = ["fast" if m.median_rtt < 0.8 * overall.median_rtt else
-                 "slow" if m.median_rtt > 1.25 * overall.median_rtt else "average speed",
-                 "stable" if m.jitter < overall.jitter else "unstable",
-                 "low loss" if m.loss_pct <= overall.loss_pct else "high loss"]
-        text_by_cluster[c] = (f"{', '.join(words)} (median {m.median_rtt:.0f} ms, jitter {m.jitter:.1f} ms, "
-                              f"loss {m.loss_pct:.1f}%, IXPs {m.ixp_count:.0f}, n={int((labels == c).sum())})")
+        text_by_cluster[c] = (f"{speed(m.median_rtt)}, {stability(m.jitter)}, {loss(m.loss_pct)} "
+                              f"(median {m.median_rtt:.1f} ms, jitter {m.jitter:.1f} ms, loss {m.loss_pct:.1f}%, "
+                              f"IXPs {m.ixp_count:.0f}, n={int((labels == c).sum())})")
     return text_by_cluster
 
 

@@ -5,7 +5,7 @@ Each of you must be able to answer all of these alone. Practise out loud.
 ## The project in 30 seconds
 We measure internet health in four Central Asian countries using RIPE Atlas pings to root DNS
 servers, link probes to ISPs (PeeringDB, iptoasn), store it in PostgreSQL, forecast next-hour
-latency, cluster ISPs by quality, flag unusual hours, and show it in Streamlit.
+latency, cluster ISPs by quality, and show it in Streamlit.
 
 ## Likely questions
 
@@ -23,7 +23,7 @@ describes the typical packet. p95 keeps the information about slow packets.
 
 **What is anycast and why does it matter?** One IP address served by many servers worldwide; the
 network sends you to the "closest" one. If routing changes, latency jumps even if the ISP is fine.
-That's a limitation and a reason some anomalies are routing changes, not outages.
+That's a limitation: a jump in latency can be a routing change, not a worse ISP.
 
 **Why is a missing IXP count NULL and not 0?** An ISP not in PeeringDB might be at several IXPs; we
 just don't know. Treating it as 0 would make it look worse. In clustering we fill it with 0 but
@@ -59,16 +59,8 @@ loss % and IXP count.
 
 **Why log RTT?** RTT is skewed: a few very slow ISPs would stretch the scale.
 
-**How do you evaluate anomaly detection without labels?** We can't compute accuracy on real data.
-We compare the two methods' overlap and inspect top hours by hand. On practice data with injected
-spikes we checked that both methods find them (recall), which tests the code, not the real world.
-
-**Isolation Forest in one sentence?** Builds random trees that split the data; unusual points are
-isolated in few splits, so a short average path = anomaly.
-
 **What would you do with more time?** More probes and months, IPv6, traceroute data to see where
 latency is added, compare with other targets that are not anycast.
 
 ## Who wrote what
-Be ready to walk through any file. Run the pipeline yourself on practice data at least once
-(`make practice`) and on real data before the defence.
+Be ready to walk through any file. Run the whole pipeline yourself at least once before the defence.

@@ -1,0 +1,31 @@
+{
+  "n_isps": 56,
+  "country_baseline": {
+    "silhouette": -0.08230117768253206,
+    "davies_bouldin": 4.479981667748431,
+    "clusters": 4,
+    "noise_points": 0
+  },
+  "kmeans": {
+    "k": 6,
+    "silhouette_by_k": {
+      "2": 0.33300896458321205,
+      "3": 0.3295668843524951,
+      "4": 0.38171897707928576,
+      "5": 0.42615418691106965,
+      "6": 0.4387393953244741
+    },
+    "silhouette": 0.4387393953244741,
+    "davies_bouldin": 0.6266707889077018,
+    "clusters": 6,
+    "noise_points": 0
+  },
+  "dbscan": {
+    "eps": 0.9060589765857852,
+    "min_samples": 3,
+    "silhouette": 0.49213527699341225,
+    "davies_bouldin": 0.5459528270089151,
+    "clusters": 5,
+    "noise_points": 11
+  }
+}

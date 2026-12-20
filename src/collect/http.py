@@ -17,7 +17,13 @@ SESSION.headers["User-Agent"] = "student-project-internet-health-monitor/1.0"
 def get_json(url, params=None, pause=1.0, retries=4):
     """GET a URL and return parsed JSON. Waits `pause` seconds after each call (rate limits)."""
     for attempt in range(retries):
-        resp = SESSION.get(url, params=params, timeout=120)
+        try:
+            resp = SESSION.get(url, params=params, timeout=300)
+        except requests.exceptions.RequestException as e:   # timeout or dropped connection: wait and retry
+            wait = 30 * (attempt + 1)
+            print(f"  network error ({type(e).__name__}), retrying in {wait}s")
+            time.sleep(wait)
+            continue
         if resp.status_code == 429:            # "too many requests": back off and try again
             wait = 30 * (attempt + 1)
             print(f"  429 rate limited, sleeping {wait}s")

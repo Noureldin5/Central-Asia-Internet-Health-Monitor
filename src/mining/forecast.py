@@ -1,7 +1,7 @@
 """Mining task 1: forecast the NEXT hour's median RTT for each probe and target.
 
 Baselines:  (a) last value: same as the previous hour   (b) same hour yesterday
-Model:      LightGBM regression on lag, rolling and calendar features
+Model:      LightGBM on lag, rolling and calendar features; it predicts the change from the last hour
 Metrics:    MAE and RMSE on two test sets
             1. time test   : the last 7 days, for probes the model trained on
             2. unseen probes: the last 7 days, for 20% of probes the model NEVER saw in training
@@ -80,12 +80,15 @@ def main():
     model = lgb.LGBMRegressor(n_estimators=400, learning_rate=0.05, num_leaves=31, min_child_samples=20,
                               subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
                               random_state=config.RANDOM_STATE, verbose=-1)
-    model.fit(train[FEATURES], train["median_rtt"], categorical_feature=["target_id", "country_id"])
+    # The model predicts the CHANGE from the last hour, not the RTT itself. RTT ranges from 0.2 ms
+    # (a root server copy inside the ISP) to 200+ ms, and trees can only output averages of training
+    # values, so predicting the level directly is coarse. Prediction = last value + predicted change.
+    model.fit(train[FEATURES], train["median_rtt"] - train["lag_1"], categorical_feature=["target_id", "country_id"])
 
     results, rows = {}, []
     for name, test in [("time", test_time), ("unseen_probes", test_unseen)]:
         t = test.dropna(subset=["lag_1", "lag_24"]).copy()      # same rows for every method = fair comparison
-        t["model"] = model.predict(t[FEATURES])
+        t["model"] = t["lag_1"] + model.predict(t[FEATURES])
         results[name] = {
             "baseline_last_value": scores(t["median_rtt"], t["lag_1"]),
             "baseline_same_hour_yesterday": scores(t["median_rtt"], t["lag_24"]),
