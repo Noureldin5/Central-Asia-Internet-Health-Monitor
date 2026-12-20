@@ -41,7 +41,18 @@ IHM_PG_PORT=5433 docker compose up -d
 export DATABASE_URL=postgresql+psycopg://ihm:ihm@localhost:5433/ihm
 ```
 
-### Real data (for the report)
+### Fastest way: use the clean data already in the repo
+
+`data/clean/` (7 MB) is committed, so you can skip the 30-minute download:
+
+```bash
+make db queries eda mine     # load PostgreSQL, run SQL, charts, both mining tasks (~3 minutes)
+make app                     # open http://localhost:8501
+```
+
+Step-by-step for a teammate (Windows and Mac/Linux): `docs/RUNNING_GUIDE.md`.
+
+### Full run from the APIs (downloads fresh data)
 
 ```bash
 python -m src.collect.run_all    # downloads 28 days of RIPE Atlas results + PeeringDB + iptoasn
@@ -71,7 +82,7 @@ hour is not silently skipped, train and test don't overlap).
 src/config.py              settings (countries, measurements, paths, DATABASE_URL)
 src/collect/               ripe_atlas.py, peeringdb.py, iptoasn.py, run_all.py
 src/clean/clean.py         7 cleaning rules, each logged with rows before/after
-src/db/schema.sql          8 tables (6 data + 2 mining outputs)
+src/db/schema.sql          9 tables (7 data + 2 mining outputs)
 src/db/load.py             loads data/clean into PostgreSQL (COPY for the big table)
 src/db/queries.sql         11 analysis queries; run_queries.py writes their results
 src/eda.py                 EDA charts; notebooks/01_eda.ipynb runs them
@@ -79,7 +90,7 @@ src/mining/forecast.py     next-hour latency: LightGBM vs last value vs same hou
 src/mining/cluster.py      ISP clusters: KMeans, DBSCAN vs country baseline
 app/streamlit_app.py       dashboard (map, latency over time, forecast, clusters)
 tests/                     pytest checks
-docs/schema.dbml           paste into dbdiagram.io, export as docs/schema.png
+docs/schema.png            database schema picture (docs/schema.dbml = same schema for dbdiagram.io)
 report.md, ai_log.md, docs/defence_notes.md
 ```
 

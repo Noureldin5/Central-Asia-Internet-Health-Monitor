@@ -44,8 +44,8 @@ removed 19 probes that were offline for long periods. Final data: 157 probes, 56
 
 ## 4. Database
 
-PostgreSQL, 8 tables (picture: `docs/schema.png`, source: `src/db/schema.sql`):
-6 data tables (`countries`, `asns`, `probes`, `targets`, `ixps`, `asn_ixp`), the main fact table
+PostgreSQL, 9 tables (picture: `docs/schema.png`, source: `src/db/schema.sql`):
+6 lookup tables (`countries`, `asns`, `probes`, `targets`, `ixps`, `asn_ixp`), the main fact table
 `ping_hourly`, and 2 result tables (`forecasts`, `asn_clusters`) so the dashboard reads only from
 the database.
 

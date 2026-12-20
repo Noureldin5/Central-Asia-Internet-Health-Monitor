@@ -1,0 +1,57 @@
+asn,country_code,in_peeringdb,name,name_source,info_type,ixp_count
+8193,UZ,False,"BRM-AS ""Uzbektelekom"" Joint Stock Company",iptoasn,,
+8449,KG,True,ElCat AS8449,peeringdb,Cable/DSL/ISP,3.0
+8847,TJ,True,Telecomm Technology,peeringdb,NSP,1.0
+9198,KZ,True,Kazakhtelecom,peeringdb,NSP,17.0
+12764,KG,True,AKNET,peeringdb,,0.0
+12997,KG,True,Kyrgyztelecom,peeringdb,NSP,1.0
+21282,KZ,True,KazNIC Semey,peeringdb,Non-Profit,2.0
+21299,KZ,True,Beeline Kazakhstan,peeringdb,NSP,0.0
+24722,TJ,True,Babilon-T,peeringdb,,1.0
+28910,UZ,True,Uzbektelekom,peeringdb,NSP,4.0
+29046,KZ,False,RBK-AS Radiobaylanys LLP,iptoasn,,
+29061,KG,True,Saimanet Telecomunications,peeringdb,NSP,1.0
+29355,KZ,True,KCell JSC,peeringdb,NSP,3.0
+34557,TJ,True,Tacom,peeringdb,,1.0
+35104,KZ,True,Kaztranscom,peeringdb,NSP,4.0
+35168,KZ,True,TNS-Plus Core,peeringdb,NSP,3.0
+39568,UZ,True,ASIA WIRELESS,peeringdb,NSP,0.0
+39824,KZ,True,JSC Alma Telecommunications,peeringdb,,0.0
+41124,KZ,True,BTcom Infocommunications,peeringdb,,0.0
+41750,KG,True,Megaline Ltd.,peeringdb,Cable/DSL/ISP,1.0
+41798,KZ,True,Transtelecom Kazakhstan,peeringdb,NSP,12.0
+43030,TJ,True,Tajik National Research Education Network,peeringdb,Cable/DSL/ISP,1.0
+43533,UZ,True,Gals Telecom,peeringdb,Cable/DSL/ISP,1.0
+47139,TJ,True,INDIGO TAJIKISTAN,peeringdb,NSP,1.0
+48503,KZ,True,Tele2 Kazakhstan,peeringdb,NSP,4.0
+48716,KZ,True,PS Internet Company Network,peeringdb,Enterprise,2.0
+49472,TJ,True,Eastera Co. Ltd.,peeringdb,Cable/DSL/ISP,1.0
+50053,KG,False,VDSKA-AS Anton Levin,iptoasn,,
+50223,KG,True,Alfa Telecom,peeringdb,NSP,0.0
+50251,KG,True,NUR Telecom Osh,peeringdb,,0.0
+51346,TJ,True,Tojiktelecom,peeringdb,NSP,4.0
+56568,KZ,True,X-COMMUNICATION,peeringdb,Cable/DSL/ISP,0.0
+57008,KZ,False,ITGLOBAL-AS ITGLOBAL.COM KZ LLP,iptoasn,,
+58061,KZ,True,Scalaxy,peeringdb,,3.0
+59706,UZ,True,RWC,peeringdb,Cable/DSL/ISP,0.0
+60757,KZ,True,Optinet,peeringdb,Cable/DSL/ISP,1.0
+60930,KZ,False,signaltelecom-tel Signal Telecom LLP,iptoasn,,
+61399,KG,True,KG-IX,peeringdb,Route Server,1.0
+197556,KZ,False,Kar-Tel Kar-Tel LLC,iptoasn,,
+197686,KZ,True,Kazteleport,peeringdb,NSP,2.0
+200590,KZ,True,NLS Kazakhstan,peeringdb,Cable/DSL/ISP,0.0
+202293,KZ,True,D-Cloud,peeringdb,Cable/DSL/ISP,0.0
+202422,KZ,True,Gcore (AS202422),peeringdb,,0.0
+202660,UZ,False,"BRM-DataCenter ""Uzbektelekom"" Joint Stock Company",iptoasn,,
+204106,TJ,True,Babilon-Mobile,peeringdb,NSP,1.0
+205431,KZ,False,HostLab HostLab LLC,iptoasn,,
+206718,KG,False,"AS RFE/RL, INC.",iptoasn,,
+207154,UZ,True,PE Luseya Plyus,peeringdb,Cable/DSL/ISP,1.0
+207192,KG,True,Telcomdata,peeringdb,NSP,2.0
+207333,KZ,False,"Hoster-AST LLP ""Kompaniya Hoster.KZ""",iptoasn,,
+207369,KG,True,"Skynet Telecom, LLC",peeringdb,Cable/DSL/ISP,1.0
+208448,KZ,True,ttk-temirtau,peeringdb,,0.0
+208450,KZ,True,MEGAHOST_KZ,peeringdb,,0.0
+208592,TJ,True,AVESTONET,peeringdb,Network Services,1.0
+212860,UZ,False,AIRNET-AS AIRNET llc,iptoasn,,
+213048,KZ,False,AirAstanaAS Air Astana JSC,iptoasn,,

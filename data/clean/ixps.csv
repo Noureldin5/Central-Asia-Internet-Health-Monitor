@@ -1,0 +1,30 @@
+ix_id,name,city,country_code
+31,DE-CIX Frankfurt,Frankfurt,DE
+100,MSK-IX Moscow,Moscow,RU
+334,KAZ-IX,Karaganda,KZ
+358,GNM-IX,"Amsterdam, Frankfurt, London, Paris, Marseille, Stockholm, Helsinki, Warsaw, Vienna, Budapest, Sofia and more across of 80+ PoPs",NL
+1088,Global-IX,Amsterdam,NL
+1842,Speed-IX,Dronten,NL
+2035,Eurasia Peering IX,Moscow,RU
+2145,KG-IX Bishkek,Bishkek,KG
+2149,PITER-IX Saint-Petersburg,Saint-Petersburg,RU
+2250,KAZ-GOV-IX Astana,Astana,KZ
+2457,SR-IX,Bishkek,KG
+2497,KazNIX,Semey,KZ
+2836,SNS-IX,Tashkent,UZ
+3017,PITER-IX Moscow,Moscow,RU
+3789,ERA-IX Amsterdam,Amsterdam,NL
+4630,ERA-IX Frankfurt,Frankfurt,DE
+4728,TJ-IX,Dushanbe,TJ
+4915,KAZ-GOV-IX Almaty,Almaty,KZ
+4921,KAZ-GOV-IX Qaraganda,Qaraganda,KZ
+4922,KAZ-GOV-IX Shymkent,Shymkent,KZ
+4923,KAZ-GOV-IX Pavlodar,Pavlodar,KZ
+4925,KAZ-GOV-IX Semey,Semey,KZ
+4926,KAZ-GOV-IX Aqtobe,Aqtobe,KZ
+4935,KAZ-GOV-IX Aqtau,Aqtau,KZ
+4941,KAZ-GOV-IX Atyrau,Atyrau,KZ
+4942,KAZ-GOV-IX Kokshetau,Kokshetau,KZ
+4943,KAZ-GOV-IX Qostanay,Qostanay,KZ
+4944,KAZ-GOV-IX Qyzylorda,Qyzylorda,KZ
+4948,KAZ-GOV-IX Taldyqorgan,Taldyqorgan,KZ

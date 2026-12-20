@@ -1,0 +1,4 @@
+msm_id,name,dst_addr,asn,country_code
+1001,k.root-servers.net,193.0.14.129,25152,NL
+1004,f.root-servers.net,192.5.5.241,3557,US
+1008,l.root-servers.net,199.7.83.42,20144,US
