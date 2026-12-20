@@ -135,6 +135,8 @@ percentile RTT, jitter (standard deviation of RTT), packet loss % and the number
 
 ## Team split
 
-- Noureldin: data collection, database, forecasting.
-- Teammate: cleaning, EDA, clustering, Streamlit.
-- Together: README, report, AI log, defence practice. Both of us must be able to explain all code.
+- Noureldin: data collection, database and SQL, forecasting, leakage check.
+- Teammate: cleaning, EDA, clustering, Streamlit dashboard.
+- Together: README, report, AI log, defence practice.
+
+Details, who presents what, and the last tasks before submitting: `docs/TEAM_SPLIT.md`.

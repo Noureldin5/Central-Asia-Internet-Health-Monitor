@@ -7,6 +7,24 @@ We measure internet health in four Central Asian countries using RIPE Atlas ping
 servers, link probes to ISPs (PeeringDB, iptoasn), store it in PostgreSQL, forecast next-hour
 latency, cluster ISPs by quality, and show it in Streamlit.
 
+## Main results (say these numbers from memory)
+
+- 176 probes downloaded, 157 kept; 56 ISPs; 4.9 million pings -> 314,434 hourly rows; 28 days.
+- KG 10.6 ms and KZ 19.7 ms median latency vs UZ 66.4 ms and TJ 67.7 ms. Loss under 1% on average.
+- Worst ISP by loss: KazNIC Semey (KZ, 15%). Evening (21:00) is ~7% slower than early morning.
+- Forecast: "last value" MAE 0.58 ms beats LightGBM 0.74 ms; LightGBM has 7% lower RMSE (4.59 vs 4.95):
+  fewer big misses. "Same hour yesterday" is bad (MAE 3.13) because there is almost no daily cycle.
+- Clustering: country baseline silhouette -0.08, KMeans 0.44 (6 clusters), DBSCAN 0.49 (11 noise ISPs).
+  The ISP matters more than the country.
+
+**Why does the model lose on MAE, and why is that OK?** Most hours are the same as the previous
+hour, so copying it is almost perfect. The model's value is around sudden jumps (routing changes),
+which RMSE rewards. We report it honestly instead of tuning until it wins.
+
+**Why predict the change instead of the RTT?** RTT goes from 0.2 to 200+ ms. A tree predicts an
+average of training values in a leaf, so predicting the level is coarse. Predicting "how much will
+it change from now" keeps all predictions near the current value.
+
 ## Likely questions
 
 **Why these three sources?** Two JSON APIs and a TSV file: different formats, all free and public.
