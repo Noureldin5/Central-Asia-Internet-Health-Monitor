@@ -1,0 +1,78 @@
+// Paste into https://dbdiagram.io , then Export > PNG and save as docs/schema.png
+Table countries {
+  country_code char(2) [pk]
+  name text
+}
+Table asns {
+  asn bigint [pk]
+  country_code char(2) [ref: > countries.country_code]
+  name text
+  name_source text [note: 'peeringdb, iptoasn or asn_only']
+  in_peeringdb boolean
+  info_type text
+  ixp_count int [note: 'NULL = unknown, not 0']
+}
+Table probes {
+  probe_id int [pk]
+  asn bigint [ref: > asns.asn]
+  country_code char(2) [ref: > countries.country_code]
+  lat double
+  lon double
+  is_anchor boolean
+}
+Table targets {
+  msm_id int [pk]
+  name text
+  dst_addr text
+  asn bigint
+  country_code text
+}
+Table ixps {
+  ix_id int [pk]
+  name text
+  city text
+  country_code text
+}
+Table asn_ixp {
+  asn bigint [ref: > asns.asn]
+  ix_id int [ref: > ixps.ix_id]
+  indexes { (asn, ix_id) [pk] }
+}
+Table ping_hourly {
+  probe_id int [ref: > probes.probe_id]
+  msm_id int [ref: > targets.msm_id]
+  ts timestamptz
+  median_rtt double
+  p95_rtt double
+  jitter double
+  loss_pct double
+  n_results int
+  indexes { (probe_id, msm_id, ts) [pk] }
+}
+Table forecasts {
+  probe_id int [ref: > probes.probe_id]
+  msm_id int [ref: > targets.msm_id]
+  ts timestamptz
+  actual double
+  last_value double
+  same_hour_yesterday double
+  model double
+  test_set text
+}
+Table asn_clusters {
+  unit_id bigint
+  unit_type text
+  method text
+  cluster int
+  description text
+}
+Table anomalies {
+  probe_id int [ref: > probes.probe_id]
+  msm_id int [ref: > targets.msm_id]
+  ts timestamptz
+  median_rtt double
+  loss_pct double
+  zscore_flag boolean
+  iforest_flag boolean
+  iforest_score double
+}

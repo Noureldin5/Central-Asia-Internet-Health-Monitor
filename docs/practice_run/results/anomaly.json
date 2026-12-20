@@ -1,0 +1,11 @@
+{
+  "hours_checked": 74592,
+  "zscore_flags": 174,
+  "iforest_flags": 382,
+  "flagged_by_both": 89,
+  "agreement_jaccard": 0.1905781584582441,
+  "zscore_flag_precision_vs_injected": 0.08053691275167785,
+  "zscore_flag_recall_vs_injected": 1.0,
+  "iforest_flag_precision_vs_injected": 0.03529411764705882,
+  "iforest_flag_recall_vs_injected": 1.0
+}

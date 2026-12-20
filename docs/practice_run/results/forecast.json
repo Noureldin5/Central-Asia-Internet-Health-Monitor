@@ -1,0 +1,65 @@
+{
+  "split_time": "2026-12-04 00:00:00+00:00",
+  "train_rows": 45270,
+  "train_max_ts": "2026-12-03 23:00:00+00:00",
+  "unseen_probes": [
+    10003,
+    10005,
+    10016,
+    10017,
+    10023,
+    10026,
+    10032
+  ],
+  "results": {
+    "time": {
+      "baseline_last_value": {
+        "MAE": 2.6943091931216934,
+        "RMSE": 5.0506512135452635,
+        "n": 15120
+      },
+      "baseline_same_hour_yesterday": {
+        "MAE": 0.9995603835978836,
+        "RMSE": 2.7106139710893085,
+        "n": 15120
+      },
+      "lightgbm": {
+        "MAE": 1.0232946647027255,
+        "RMSE": 2.2941737233737935,
+        "n": 15120
+      }
+    },
+    "unseen_probes": {
+      "baseline_last_value": {
+        "MAE": 2.4333561507936508,
+        "RMSE": 8.843111072626796,
+        "n": 3528
+      },
+      "baseline_same_hour_yesterday": {
+        "MAE": 1.0305029761904763,
+        "RMSE": 8.116509468486232,
+        "n": 3528
+      },
+      "lightgbm": {
+        "MAE": 1.00886811220329,
+        "RMSE": 5.847307749237725,
+        "n": 3528
+      }
+    }
+  },
+  "feature_importance": {
+    "lag_24": 2435,
+    "lag_1": 1475,
+    "hour_utc": 1435,
+    "roll_std_6": 1324,
+    "jitter_lag_1": 1065,
+    "roll_mean_24": 1054,
+    "roll_mean_6": 745,
+    "lag_2": 743,
+    "lag_3": 680,
+    "dayofweek": 393,
+    "loss_lag_1": 301,
+    "target_id": 177,
+    "country_id": 173
+  }
+}

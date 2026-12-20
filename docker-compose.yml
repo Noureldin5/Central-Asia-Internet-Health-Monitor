@@ -1,0 +1,18 @@
+# PostgreSQL for the project. Start: docker compose up -d   Stop: docker compose down
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ihm
+      POSTGRES_PASSWORD: ihm
+      POSTGRES_DB: ihm
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ihm"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:

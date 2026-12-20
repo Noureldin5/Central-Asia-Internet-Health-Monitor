@@ -1,0 +1,32 @@
+{
+  "unit": "asn",
+  "n_units": 19,
+  "country_baseline": {
+    "silhouette": -0.08424259439606759,
+    "davies_bouldin": 3.0849887948038113,
+    "clusters": 4,
+    "noise_points": 0
+  },
+  "kmeans": {
+    "k": 3,
+    "silhouette_by_k": {
+      "2": 0.4457298889263101,
+      "3": 0.5648698409866121,
+      "4": 0.5283039793215616,
+      "5": 0.47836209220683945,
+      "6": 0.4327075235555789
+    },
+    "silhouette": 0.5648698409866121,
+    "davies_bouldin": 0.5271620351557466,
+    "clusters": 3,
+    "noise_points": 0
+  },
+  "dbscan": {
+    "eps": 1.4407258869694757,
+    "min_samples": 3,
+    "silhouette": 0.5771444899249727,
+    "davies_bouldin": 0.5588778361996479,
+    "clusters": 2,
+    "noise_points": 4
+  }
+}
