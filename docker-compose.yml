@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: ihm
       POSTGRES_DB: ihm
     ports:
-      - "5432:5432"
+      - "${IHM_PG_PORT:-5432}:5432"   # set IHM_PG_PORT=5433 if 5432 is taken
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

@@ -35,6 +35,13 @@ pip install -r requirements.txt
 docker compose up -d             # PostgreSQL on localhost:5432, user/password/db = ihm
 ```
 
+If port 5432 is already used by another PostgreSQL, start ours on 5433 and point the code at it:
+
+```bash
+IHM_PG_PORT=5433 docker compose up -d
+export DATABASE_URL=postgresql+psycopg://ihm:ihm@localhost:5433/ihm
+```
+
 ### Real data (for the report)
 
 ```bash

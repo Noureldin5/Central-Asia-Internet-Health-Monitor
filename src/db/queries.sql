@@ -29,11 +29,14 @@ WITH isp AS (
 SELECT country_code, asn, name, ROUND(loss::numeric, 2) AS avg_loss_pct
 FROM ranked WHERE rnk = 1 ORDER BY avg_loss_pct DESC;
 
--- name: Q4. Hour-of-day pattern (Bishkek time, UTC+6): is the evening slower?
-SELECT EXTRACT(HOUR FROM h.ts AT TIME ZONE 'Asia/Bishkek') AS local_hour,
+-- name: Q4. Hour-of-day pattern in each country's local time: is the evening slower?
+-- KG is UTC+6; KZ (since March 2024), UZ and TJ are UTC+5.
+SELECT EXTRACT(HOUR FROM h.ts AT TIME ZONE CASE p.country_code
+           WHEN 'KG' THEN 'Asia/Bishkek' WHEN 'KZ' THEN 'Asia/Almaty'
+           WHEN 'UZ' THEN 'Asia/Tashkent' ELSE 'Asia/Dushanbe' END) AS local_hour,
        ROUND(AVG(h.median_rtt)::numeric, 1) AS avg_rtt_ms,
        ROUND(AVG(h.loss_pct)::numeric, 2)   AS avg_loss_pct
-FROM ping_hourly h
+FROM ping_hourly h JOIN probes p USING (probe_id)
 GROUP BY local_hour
 ORDER BY local_hour;
 

@@ -55,7 +55,9 @@ def flatten_file(path, probe_ids):
         if r.get("prb_id") not in probe_ids:
             continue
         packets = r.get("result") or []
-        rtts = [x["rtt"] for x in packets if isinstance(x, dict) and "rtt" in x]
+        # A reply marked "dup" is a duplicate answer to a packet already counted: skip it,
+        # otherwise received could exceed sent and loss would go negative.
+        rtts = [x["rtt"] for x in packets if isinstance(x, dict) and "rtt" in x and "dup" not in x]
         sent = r.get("sent", len(packets))
         rows.append(dict(probe_id=r["prb_id"], msm_id=r["msm_id"], dst_addr=r.get("dst_addr"),
                          timestamp=r["timestamp"], sent=sent, rtts=rtts))

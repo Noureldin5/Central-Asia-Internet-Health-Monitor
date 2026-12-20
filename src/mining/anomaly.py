@@ -25,7 +25,9 @@ Z = 3.0
 
 
 def main():
-    df = load_hourly().dropna(subset=["median_rtt"])
+    # Keep hours where EVERY packet was lost (median_rtt is NULL): a full outage is the most
+    # important kind of unusual hour, so we must not drop it. Those rows are judged on loss only.
+    df = load_hourly()
     split = split_time(df["ts"])
     train = df["ts"] < split
 
@@ -41,7 +43,11 @@ def main():
     # "3 sigma" for a very clean ISP. So a loss hour must also be at least 10% to count.
     df["zscore_flag"] = (df["z_rtt"] > Z) | ((df["z_loss"] > Z) & (df["loss_pct"] >= 10))
 
+    # Isolation Forest cannot take NaN. In a 100%-loss hour there is no RTT, so we set its latency
+    # deviation and jitter ratio to 0 ("nothing known") and let loss_pct = 100 make it stand out.
+    df["z_rtt"] = df["z_rtt"].fillna(0)
     df["jitter_ratio"] = df["jitter"].fillna(0) / df["jit_mean"].clip(lower=0.1)
+    df["jitter_ratio"] = df["jitter_ratio"].fillna(0)
     feats = ["z_rtt", "jitter_ratio", "loss_pct"]
     scaler = StandardScaler().fit(df.loc[train, feats])                    # fit on train only
     iso = IsolationForest(n_estimators=300, contamination=0.005, random_state=config.RANDOM_STATE)

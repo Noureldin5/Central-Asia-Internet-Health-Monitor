@@ -45,7 +45,7 @@ def build_features(df):
         out.append(g.rename_axis("ts").reset_index())
     f = pd.concat(out, ignore_index=True)
     f["hour_utc"] = f["ts"].dt.hour
-    f["dayofweek"] = f["ts"].dt.dayofweek
+    f["dayofweek"] = f["ts"].dt.day_of_week
     f["country_id"] = f["country_code"].map({c: i for i, c in enumerate(config.COUNTRIES)})
     f["target_id"] = f["msm_id"].map({m: i for i, m in enumerate(config.MEASUREMENTS)})   # 0, 1, 2
     return f[f["median_rtt"].notna()]           # we only score hours that have a real answer

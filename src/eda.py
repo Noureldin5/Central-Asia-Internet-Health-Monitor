@@ -12,7 +12,12 @@ OUT = config.ROOT / "docs" / "eda"
 
 def charts(df):
     df = df.copy()
-    df["local_hour"] = df["ts"].dt.tz_convert("Asia/Bishkek").dt.hour
+    # local time per country: KG is UTC+6, KZ/UZ/TJ are UTC+5
+    tz = {"KG": "Asia/Bishkek", "KZ": "Asia/Almaty", "UZ": "Asia/Tashkent", "TJ": "Asia/Dushanbe"}
+    df["local_hour"] = df["ts"].dt.hour
+    for cc, zone in tz.items():
+        m = df["country_code"] == cc
+        df.loc[m, "local_hour"] = df.loc[m, "ts"].dt.tz_convert(zone).dt.hour
     df["day"] = df["ts"].dt.tz_convert("Asia/Bishkek").dt.date
     yield "01_rtt_distribution_by_country", px.box(
         df, x="country_code", y="median_rtt", points=False, log_y=True,
@@ -22,7 +27,7 @@ def charts(df):
         title="Packet loss per hour (log count): most hours lose nothing")
     hourly = df.groupby(["country_code", "local_hour"], as_index=False)["median_rtt"].mean()
     yield "03_hour_of_day", px.line(hourly, x="local_hour", y="median_rtt", color="country_code", markers=True,
-                                    title="Average latency by hour of day (Bishkek time)")
+                                    title="Average latency by hour of day (local time)")
     daily = df.groupby(["country_code", "day"], as_index=False)["median_rtt"].median()
     yield "04_daily_trend", px.line(daily, x="day", y="median_rtt", color="country_code",
                                     title="Daily median latency per country")
